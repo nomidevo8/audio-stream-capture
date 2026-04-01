@@ -1,0 +1,5 @@
+{
+  "name": "Audio Stream Capturer",
+  "description": "A Chrome Extension to capture and join audio base64 chunks from network responses.",
+  "requestFramePermissions": []
+}

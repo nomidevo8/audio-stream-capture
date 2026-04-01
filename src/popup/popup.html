@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Audio Stream Capturer</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo-container">
+        <img src="/icons/icon.svg" alt="Logo" class="logo">
+        <h1>Audio Capturer</h1>
+      </div>
+      <div class="toggle-container">
+        <span id="toggle-label">Disabled</span>
+        <label class="switch">
+          <input type="checkbox" id="listening-toggle">
+          <span class="slider round"></span>
+        </label>
+      </div>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="capture-tab">Capture</button>
+      <button class="tab-btn" data-tab="tags-tab">Audio Tags</button>
+    </div>
+
+    <main>
+      <div id="capture-tab" class="tab-content active">
+        <div class="mode-selector card">
+          <div class="mode-item">
+            <div class="mode-info">
+              <span class="mode-title">Auto-Join Mode</span>
+              <span class="mode-desc">Join chunks per request</span>
+            </div>
+            <label class="switch small">
+              <input type="radio" name="capture-mode" id="auto-mode" checked>
+              <span class="slider round"></span>
+            </label>
+          </div>
+          <div class="mode-item">
+            <div class="mode-info">
+              <span class="mode-title">Session Mode</span>
+              <span class="mode-desc">Collect all into one session</span>
+            </div>
+            <label class="switch small">
+              <input type="radio" name="capture-mode" id="session-mode">
+              <span class="slider round"></span>
+            </label>
+          </div>
+
+          <div id="session-tip" class="instruction-box hidden">
+            <span class="icon">💡</span>
+            <p><strong>Tip:</strong> If you are using multiple responses, add <code>[pauses]</code> at the end of each paragraph to get a natural gap between them.</p>
+          </div>
+        </div>
+
+        <div id="status-card" class="card">
+          <div class="status-indicator" id="status-dot"></div>
+          <p id="status-text">Idle</p>
+        </div>
+
+        <div id="session-card" class="card hidden">
+          <div class="session-header">
+            <h3>Current Session</h3>
+            <span id="session-count" class="badge">0 chunks</span>
+          </div>
+          <p class="session-info">Capturing raw responses. Click below to combine them into a single audio file.</p>
+          
+          <div class="actions">
+            <button id="combine-session-btn" class="btn primary">
+              <span class="icon">🧩</span> Combine & Save
+            </button>
+            <button id="discard-session-btn" class="btn secondary">
+              <span class="icon">🗑️</span> Discard
+            </button>
+          </div>
+        </div>
+
+        <div id="audio-list-container" class="card hidden">
+          <div class="list-header">
+            <h3>Captured Audios</h3>
+            <button id="clear-all-btn" class="btn-link">Clear All</button>
+          </div>
+          <div id="audio-list"></div>
+        </div>
+      </div>
+
+      <div id="tags-tab" class="tab-content">
+        <div class="card">
+          <h3>Audio Tags</h3>
+          <p class="desc">Use these tags in your text to guide the emotional delivery of the AI voice.</p>
+          <div id="tag-list" class="tag-grid">
+            <!-- Tags will be injected here -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Tag Detail Modal/Overlay -->
+    <div id="tag-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="modal-tag-name">[tag]</h3>
+          <button id="close-modal-btn" class="btn-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p class="label">Example Usage:</p>
+          <div class="example-box">
+            <code id="modal-tag-example"></code>
+            <button id="copy-example-btn" class="btn-icon-small" title="Copy Example">📋</button>
+          </div>
+          <p class="hint">Click the clipboard icon to copy the example text.</p>
+        </div>
+        <div class="modal-footer">
+          <button id="copy-tag-btn" class="btn primary full-width">Copy Tag Only</button>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>Monitoring for <span class="highlight">/anonymous</span> requests</p>
+    </footer>
+  </div>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
